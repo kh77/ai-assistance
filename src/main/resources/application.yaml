@@ -1,0 +1,35 @@
+spring:
+  # 1. Standard PostgreSQL Connection
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_assistant_db
+    username: architect
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+
+  # 2. Spring AI & pgvector Specific Settings
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3
+      embedding:
+        model: mxbai-embed-large # Highly recommended for RAG
+    vectorstore:
+      vector:
+        # Crucial for Boot 4: Opt-in to schema creation
+        schema: public
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+#        dimensions: 1536 # Match your embedding model (e.g., 1536 for OpenAI)
+          # IMPORTANT: mxbai-embed-large uses 1024 dimensions.
+          # Llama3 embeddings use 4096. Match this to your model!
+        dimensions: 1024
+        table-name: vector_store
+
+  # 3. Enable Java 21 Virtual Threads
+  threads:
+    virtual:
+      enabled: true
+
+

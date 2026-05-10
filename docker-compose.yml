@@ -1,0 +1,21 @@
+# docker-compose.yml
+services:
+  vector-db:
+    image: pgvector/pgvector:pg16
+    container_name: api-assistant-vector
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=ai_assistant_db
+      - POSTGRES_USER=architect
+      - POSTGRES_PASSWORD=123456
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U architect -d ai_assistant_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
